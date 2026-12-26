@@ -1,6 +1,6 @@
 // Built into dist/sw.js by the plugin in vite.config.ts, which fills in VERSION and FILES.
-const VERSION = "0a1f6e6d175e79f5";
-const FILES = ["./","icon-180.png","icon-192.png","icon-512.png","index-CZFn6wWE.css","index-h84NZx_V.js","index.html","manifest.webmanifest"];
+const VERSION = "2180170db9bea8e2";
+const FILES = ["./","icon-180.png","icon-192.png","icon-512.png","index-CZFn6wWE.css","index-C_WvKXO0.js","index.html","manifest.webmanifest"];
 
 const PREFIX = `friday-lights:${self.registration.scope}:`;
 const CACHE = PREFIX + VERSION;
