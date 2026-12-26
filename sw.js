@@ -1,6 +1,6 @@
 // Built into dist/sw.js by the plugin in vite.config.ts, which fills in VERSION and FILES.
-const VERSION = "377f5156e59694f1";
-const FILES = ["./","icon-180.png","icon-192.png","icon-512.png","index-CZFn6wWE.css","index-DVOUQC9I.js","index.html","manifest.webmanifest"];
+const VERSION = "03dfc581a60e0a5e";
+const FILES = ["./","icon-180.png","icon-192.png","icon-512.png","index-CZFn6wWE.css","index-HQa8dX3o.js","index.html","manifest.webmanifest"];
 
 const PREFIX = `friday-lights:${self.registration.scope}:`;
 const CACHE = PREFIX + VERSION;
@@ -14,9 +14,10 @@ async function store(cache, file) {
   await cache.put(urlOf(file), clean);
 }
 
-// Install fails as a whole if any file fails. No skipWaiting: an update starts on the next launch.
+// Install fails as a whole if any file fails. A new version takes over at once instead of waiting for the next launch: an iPhone forgets a
+// waiting version when the game is closed (WebKit bug 199110), so it would never start. The game that is open already has everything it needs in memory.
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => Promise.all(FILES.map((f) => store(cache, f)))));
+  event.waitUntil(caches.open(CACHE).then((cache) => Promise.all(FILES.map((f) => store(cache, f)))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
